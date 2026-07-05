@@ -1,0 +1,164 @@
+{
+  "version": "2026-07-04",
+  "name": "ppt-quality-rubric",
+  "purpose": "用于评测 PPT 结果质量和 PPT skill 运行质量，不接入默认制作流程。",
+  "score_scale": {
+    "max_score": 100,
+    "excellent": 90,
+    "deliverable": 80,
+    "review_required": 70,
+    "unstable": 60
+  },
+  "source_references": [
+    {
+      "name": "AAC&U Oral Communication VALUE Rubric",
+      "url": "https://assessment.unc.edu/wp-content/uploads/sites/1284/2022/08/AACU_OC_ValueRubric.pdf",
+      "used_for": "中心信息、组织结构、支撑材料和语言表达。"
+    },
+    {
+      "name": "American Evaluation Association Presentation Assessment Rubric",
+      "url": "https://www.eval.org/Portals/0/Docs/Presentation%20Assessment%20Rubric.pdf",
+      "used_for": "message、design、delivery、颜色、图形质量和排布。"
+    },
+    {
+      "name": "WebAIM Word and PowerPoint Accessibility Evaluation Guide",
+      "url": "https://webaim.org/resources/evaloffice/",
+      "used_for": "幻灯片标题、阅读顺序、图片、颜色对比和表格。"
+    },
+    {
+      "name": "Canadian Museum for Human Rights PowerPoint Accessibility Checklist",
+      "url": "https://id.humanrights.ca/document-accessibility/presentation-documents/",
+      "used_for": "字号、颜色、列表、唯一标题、表格和图片检查。"
+    },
+    {
+      "name": "Harvard Catalyst Slides",
+      "url": "https://catalyst.harvard.edu/writing-communication-center/visualize-science/slides/",
+      "used_for": "assertion-evidence slide、强标题、视觉证据和一致性。"
+    },
+    {
+      "name": "PPTAgent / PPTEval",
+      "url": "https://arxiv.org/html/2501.03936v1",
+      "used_for": "Content、Design、Coherence 三维自动评测框架。"
+    },
+    {
+      "name": "SlideAudit",
+      "url": "https://zhuohaozhang.com/assets/pdf/slideaudit.pdf",
+      "used_for": "设计缺陷 taxonomy 和自动评估风险提示。"
+    }
+  ],
+  "dimensions": [
+    {
+      "key": "content_fidelity",
+      "name": "内容忠实与证据",
+      "weight": 20,
+      "checks": [
+        "强论断绑定 source_basis 或 evidence_ids。",
+        "存在 evidence_table 或等价证据表。",
+        "没有未解决占位符、假日期、假姓名、假数字。",
+        "低置信材料降级表达，不把计划成果写成既成事实。"
+      ],
+      "major_deductions": [
+        "没有 defense_plan.json。",
+        "页面缺少来源依据。",
+        "final_on_slide 出现占位符。",
+        "缺少证据表或 caveat。"
+      ]
+    },
+    {
+      "key": "argument_structure",
+      "name": "论证结构与叙事",
+      "weight": 15,
+      "checks": [
+        "有清晰中心主张和推荐 SCR。",
+        "至少比较 2 条故事线，或说明为什么无需比较。",
+        "页序能回答评审问题，而不是材料目录搬运。",
+        "标题是论点型标题，不是栏目名。"
+      ],
+      "major_deductions": [
+        "缺少 storyline 或 selected_scr。",
+        "storyline_options 少于 2 条。",
+        "标题重复、泛化或缺少动词判断。"
+      ]
+    },
+    {
+      "key": "visual_design",
+      "name": "页面视觉设计",
+      "weight": 15,
+      "checks": [
+        "每页有明确主视觉或主容器。",
+        "复杂页使用系统图、矩阵、路线图、dashboard 或表格承载。",
+        "组件归属清楚，没有散乱素材感。",
+        "背景层不压过正文，图表不是纯装饰。"
+      ],
+      "major_deductions": [
+        "visual_integrity_check 有视觉 blocker。",
+        "复杂页缺少 primary_container。",
+        "形状多但无分组或无阅读路径。",
+        "页面文字和元素都偏少。"
+      ]
+    },
+    {
+      "key": "readability_accessibility",
+      "name": "可读性与可访问性",
+      "weight": 15,
+      "checks": [
+        "字号与容器面积、投影场景匹配。",
+        "颜色对比充足，不只依赖颜色传递含义。",
+        "每页有唯一且描述性的标题。",
+        "图片、表格和图形有可解释文本或 alt text 规划。",
+        "表格结构简单，阅读顺序清楚。"
+      ],
+      "major_deductions": [
+        "文字裁切、重叠或页脚冲突。",
+        "预览图缺页或疑似空白。",
+        "小字号正文承载核心信息。",
+        "来源说明挤压主体内容。"
+      ]
+    },
+    {
+      "key": "template_editability",
+      "name": "模板一致性与可编辑性",
+      "weight": 15,
+      "checks": [
+        "模板页选择符合内容角色。",
+        "品牌、页脚、页码和安全区保持一致。",
+        "核心图表和中文标签优先使用可编辑 PPT 元素。",
+        "没有旧目录、旧机构、旧数据或示例图残留。"
+      ],
+      "major_deductions": [
+        "使用残留结构模板页作为普通正文背景。",
+        "模板框里再套内容卡片导致叠卡。",
+        "中文流程图或表格被做成不可编辑图片。",
+        "模板映射缺少 adaptation 说明。"
+      ]
+    },
+    {
+      "key": "process_reproducibility",
+      "name": "生成过程与可复现性",
+      "weight": 20,
+      "checks": [
+        "保留 defense_plan.json。",
+        "保留 plan_review_assessment.json。",
+        "复杂任务保留 plan review 或 approval 记录。",
+        "保留 production_batches.json 和分批 QA。",
+        "保留 visual_integrity_check.json、预览图和运行日志。",
+        "同一 prompt 可在 harness 中复现对比。"
+      ],
+      "major_deductions": [
+        "只有 PPTX，没有中间计划。",
+        "高复杂度任务没有 review 记录。",
+        "一次性生成长 deck 后补写批次记录。",
+        "缺少渲染预览和视觉检查。"
+      ]
+    }
+  ],
+  "blocker_patterns": [
+    "待填写",
+    "待补充",
+    "TBD",
+    "XX",
+    "假日期",
+    "假姓名",
+    "假数字"
+  ]
+}

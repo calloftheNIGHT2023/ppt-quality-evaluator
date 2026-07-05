@@ -1,0 +1,62 @@
+{
+  "project": "示例项目答辩",
+  "storyline": "用证据说明问题、方案、可行性和交付价值。",
+  "selected_scr": {
+    "situation": "评审需要快速理解项目为何值得支持。",
+    "complication": "材料较长，若直接摘抄会缺少主线。",
+    "resolution": "通过证据表、论点型标题和页面计划形成可审查答辩逻辑。"
+  },
+  "storyline_options": [
+    {"name": "问题驱动线", "decision": "recommended"},
+    {"name": "技术路线线", "decision": "backup"}
+  ],
+  "evidence_table": [
+    {"id": "E01", "source": "用户材料", "claim": "项目需要形成专业答辩 PPT。"}
+  ],
+  "caveat_register": [
+    {"id": "C01", "issue": "示例数据仅用于脚本验证，不代表真实项目。"}
+  ],
+  "slides": [
+    {
+      "page_key": "p01",
+      "page_type": "cover",
+      "action_title": "示例项目需要用可审查流程完成答辩表达",
+      "source_basis": ["E01"],
+      "evidence_ids": ["E01"],
+      "final_on_slide": {
+        "headline": "示例项目需要用可审查流程完成答辩表达",
+        "bullets": ["材料先形成页面计划", "复杂任务先进入 review", "最终交付前做渲染 QA"]
+      },
+      "layout_contract": {
+        "primary_container": "cover_message",
+        "containers": [{"id": "cover_message", "role": "封面主信息"}]
+      },
+      "component_inventory": [
+        {"id": "title", "container_id": "cover_message"},
+        {"id": "subtitle", "container_id": "cover_message"},
+        {"id": "meta", "container_id": "cover_message"}
+      ]
+    },
+    {
+      "page_key": "p02",
+      "page_type": "strategy-matrix",
+      "action_title": "评分关注内容、结构、视觉、可读性、模板和过程",
+      "source_basis": ["E01"],
+      "evidence_ids": ["E01"],
+      "final_on_slide": {
+        "headline": "评分关注内容、结构、视觉、可读性、模板和过程",
+        "matrix": ["内容忠实与证据", "论证结构与叙事", "页面视觉设计", "可读性与可访问性", "模板一致性与可编辑性", "生成过程与可复现性"]
+      },
+      "layout_contract": {
+        "primary_container": "rubric_matrix",
+        "containers": [{"id": "rubric_matrix", "role": "六维评分矩阵"}]
+      },
+      "component_inventory": [
+        {"id": "dim_1", "container_id": "rubric_matrix"},
+        {"id": "dim_2", "container_id": "rubric_matrix"},
+        {"id": "dim_3", "container_id": "rubric_matrix"},
+        {"id": "dim_4", "container_id": "rubric_matrix"}
+      ]
+    }
+  ]
+}

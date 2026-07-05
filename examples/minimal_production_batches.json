@@ -1,0 +1,8 @@
+{
+  "batch_required": true,
+  "max_pages_per_batch": 2,
+  "batch_count": 1,
+  "batches": [
+    {"id": "batch_01", "slides": ["p01", "p02"], "qa_status": "checked"}
+  ]
+}

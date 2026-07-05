@@ -1,0 +1,10 @@
+# Python / system cache
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Generated evaluation outputs
+examples/ppt_quality_eval.json
+examples/preview-pages/*.tmp
+*.log

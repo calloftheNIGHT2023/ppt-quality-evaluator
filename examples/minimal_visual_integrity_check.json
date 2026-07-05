@@ -1,0 +1,20 @@
+{
+  "blockers": [],
+  "warnings": [],
+  "plan_slides": [
+    {
+      "page_key": "p01",
+      "text_chars": 58,
+      "component_count": 3,
+      "primary_container": "cover_message",
+      "primary_component_count": 3
+    },
+    {
+      "page_key": "p02",
+      "text_chars": 66,
+      "component_count": 4,
+      "primary_container": "rubric_matrix",
+      "primary_component_count": 4
+    }
+  ]
+}
